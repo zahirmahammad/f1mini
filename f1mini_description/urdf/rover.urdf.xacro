@@ -1,0 +1,408 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover">
+
+
+  <material name="Black">
+    <color rgba="0 0 0 1" />
+  </material>
+  <material name="Grey">
+    <color rgba="0.8 0.8 0.8 1" />
+  </material>
+  <material name="Orange">
+    <color rgba="1 0.6 0 1" />
+  </material>
+  <material name="White">
+    <color rgba="1 1 1 1" />
+  </material>
+
+
+  <link name="base_link" />
+
+  <joint name="chassis_joint" type="fixed">
+    <origin xyz="0.8 0 0.5" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="chassis" />
+  </joint>
+
+
+  <link name="chassis">
+    <inertial>
+      <mass value="20.0"/>
+      <origin rpy="0 0 0" xyz="0.02 0.0 0.08"/>
+      <!-- <inertia ixx="140" ixy="0.0" ixz="0.0" iyy="550" iyz="0.0" izz="550"/> -->
+      <inertia ixx="10.4" ixy="0.0" ixz="0.0" iyy="35.4" iyz="0.0" izz="41.66" />
+    </inertial>
+    <collision name="chassis_bottom">
+      <!-- <origin rpy="0 0 0" xyz=" 0.04 0.0 0.067"/> -->
+      <origin rpy="-1.5708 0 3.1416" xyz="0.04 0.392 0.052"/>
+      <geometry>
+        <!-- <box size="0.268 0.2 0.012"/> -->
+        <mesh filename="package://mesh/ErleRover_chassis.STL" scale="0.0011 0.0011 0.0011"/>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <origin rpy="-1.5708 0 3.1416" xyz="0.04 0.392 0.052"/>
+      <geometry>
+        <mesh filename="package://mesh/ErleRover_chassis.STL" scale="0.0011 0.0011 0.0011"/>
+      </geometry>
+      <material name="Grey" />
+    </visual>
+  </link>
+
+  <link name="front_left_wheel">
+    <inertial>
+      <mass value="2"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <!-- <inertia ixx="0.5" ixy="0.0" ixz="0.0" iyy="0.5" iyz="0.0" izz="1.0"/> -->
+      <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.26" iyz="0.0" izz="0.51" />
+    </inertial>
+    <collision name="collision">
+      <!-- <origin rpy="0 0 0" xyz="0 0 0"/> -->
+      <origin rpy="3.1416 0 0" xyz="-0.24 -0.02 0.334"/>
+      <geometry>
+        <!-- <cylinder length="0.05588" radius="0.0635"/> -->
+        <mesh filename="package://mesh/ErleRover_wheel4.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+    </collision>
+    <visual name="tire_visual">
+      <origin rpy="3.1416 0 0" xyz="-0.24 -0.02 0.334"/>
+      <geometry>
+        <mesh filename="package://mesh/ErleRover_wheel4.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+      <material name="Black" />
+    </visual>
+  </link>
+
+  <link name="front_right_wheel">
+    <inertial>
+      <mass value="2"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <!-- <inertia ixx="0.5" ixy="0.0" ixz="0.0" iyy="0.5" iyz="0.0" izz="1.0"/> -->
+      <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.26" iyz="0.0" izz="0.51" />
+    </inertial>
+    <collision name="collision">
+      <!-- <origin rpy="0 0 0" xyz="0 0 0"/> -->
+      <origin rpy="3.1416 0 0" xyz="0.25 -0.020000 0.334"/>
+      <geometry>
+        <!-- <cylinder length="0.05588" radius="0.0635"/> -->
+        <mesh filename="package://mesh/ErleRover_wheel2.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <origin rpy="3.1416 0 0" xyz="0.25 -0.020000 0.334"/>
+      <geometry>
+        <mesh filename="package://mesh/ErleRover_wheel2.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+      <material name="Black" />
+    </visual>
+  </link>
+
+  
+  <link name="rear_left_wheel">
+    <inertial>
+      <mass value="2"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <!-- <inertia ixx="0.5" ixy="0.0" ixz="0.0" iyy="0.5" iyz="0.0" izz="1.0"/> -->
+      <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.26" iyz="0.0" izz="0.51" />
+    </inertial>
+    <collision name="collision">
+      <!-- <origin rpy="0 0 0" xyz="0 0 0"/> -->
+      <origin rpy="0 0 0" xyz=" 0.25 0.02 -0.666"/>
+      <geometry>
+        <!-- <cylinder length="0.05588" radius="0.0635"/> -->
+        <mesh filename="package://mesh/ErleRover_wheel3.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <origin rpy="0 0 0" xyz=" 0.25 0.02 -0.666"/>
+      <geometry>
+        <mesh filename="package://mesh/ErleRover_wheel3.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+      <material name="Black" />
+    </visual>
+  </link>
+
+  <link name="rear_right_wheel">
+    <inertial>
+      <mass value="2"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <!-- <inertia ixx="0.5" ixy="0.0" ixz="0.0" iyy="0.5" iyz="0.0" izz="1.0"/> -->
+      <inertia ixx="0.26" ixy="0.0" ixz="0.0" iyy="0.26" iyz="0.0" izz="0.51" />
+    </inertial>
+    <collision name="collision">
+      <!-- <origin rpy="0 0 0" xyz="0 0 0"/> -->
+      <origin rpy="0 0 0" xyz="0.25 0.02 -0.666"/>
+      <geometry>
+        <!-- <cylinder length="0.05588" radius="0.0635"/> -->
+        <mesh filename="package://mesh/ErleRover_wheel1.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <origin rpy="0 0 0" xyz="0.25 0.02 -0.666"/>
+      <geometry>
+        <mesh filename="package://mesh/ErleRover_wheel1.STL" scale="0.0014 0.0014 0.0014"/>
+      </geometry>
+      <material name="Black" />
+    </visual>
+  </link>
+
+  <gazebo reference="rear_left_wheel">
+    <mu1>10.0</mu1>
+    <mu2>10.0</mu2>
+    <fdir1>1 0 0</fdir1>
+    <kp>1e6</kp>
+  </gazebo>
+  <gazebo reference="rear_right_wheel">
+    <mu1>10.0</mu1>
+    <mu2>10.0</mu2>
+    <fdir1>1 0 0</fdir1>
+    <kp>1e6</kp>
+  </gazebo>
+
+  <gazebo reference="front_left_wheel">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>1 0 0</fdir1>
+    <kp>1e7</kp>
+  </gazebo>
+
+  <gazebo reference="front_right_wheel">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <fdir1>1 0 0</fdir1>
+    <kp>1e7</kp>
+  </gazebo>
+
+  <link name="front_right_wheel_steering_block">
+    <inertial>
+      <mass value="1"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+    <collision name="collision">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.01" radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_wheel_steering_block">
+    <inertial>
+      <mass value="1"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+    <collision name="collision">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.01" radius="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+
+  <joint name="front_left_steering_joint" type="revolute">
+    <parent link="chassis"/>
+    <child link="front_left_wheel_steering_block"/>
+    <origin rpy="-1.52 0 0" xyz="0.240444 0.1 0.07103"/>
+    <axis xyz="0  -1  0"/>
+    <limit effort="10.0" lower="-0.7727" upper="0.7727" velocity="30.0"/>
+  </joint>
+
+  <joint name="front_right_steering_joint" type="revolute">
+    <parent link="chassis"/>
+    <child link="front_right_wheel_steering_block"/>
+    <origin rpy="1.52 0 0" xyz="0.240444 -0.1 0.07103"/>
+    <axis xyz="0  1  0"/>
+    <limit effort="10.0" lower="-0.7727" upper="0.7727" velocity="30.0"/>
+  </joint>
+
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_wheel_steering_block"/>
+    <child link="front_left_wheel"/>
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.043124"/>
+    <axis xyz="0.00000000e+00 8.30000000e-04 1.00000000e+00"/>
+    <limit effort="10.0" lower="0" upper="0" velocity="10"/>
+    <dynamics damping="0.2" friction="1.0"/>
+  </joint>
+
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_wheel_steering_block"/>
+    <child link="front_right_wheel"/>
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.043124"/>
+    <axis xyz="0.00000000e+00 8.30000000e-04 -1.00000000e+00"/>
+    <limit effort="10" lower="0" upper="0" velocity="10"/>
+    <dynamics damping="0.2" friction="1.0"/>
+  </joint>
+
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="chassis"/>
+    <child link="rear_left_wheel"/>
+    <origin rpy="-1.52 0 0" xyz="-0.15 0.15 0.069394"/>
+    <axis xyz="0.00000000e+00 8.30000000e-04 1.00000000e+00"/>
+    <limit effort="10" lower="0" upper="0" velocity="10"/>
+    <dynamics damping="0.2" friction="1.0"/>
+  </joint>
+
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="chassis"/>
+    <child link="rear_right_wheel"/>
+    <origin rpy="1.52 0 0" xyz="-0.15 -0.15 0.069394"/>
+    <axis xyz="0.00000000e+00 8.30000000e-04 -1.00000000e+00"/>
+    <limit effort="10" lower="0" upper="0" velocity="10"/>
+    <dynamics damping="0.2" friction="1.0"/>
+  </joint>
+
+
+  <!--*********************
+  *************************
+  *********PLUGINS*********
+  *************************
+  **********************-->
+
+  <xacro:property name="namespace" value="rover" />
+  <!-- Specify reference parameters for GNSS receiver. -->
+  <!-- <xacro:include filename="$(dirname)/components/gps_home_location.xacro" /> -->
+  <!-- in degrees, 0 so North is towards positive X values, and East is towards negative Y values -->
+  <xacro:property name="referenceHeading" value="0" />
+
+  <xacro:property name="M_PI" value="3.1415926535897931" />
+
+  <!-- Instantiate a controller. -->
+  <!-- <xacro:controller_plugin_macro
+    namespace="${namespace}"
+    imu_sub_topic="imu"
+    >
+  </xacro:controller_plugin_macro> -->
+
+  <!-- Mount an ADIS16448 IMU. -->
+  <!-- <xacro:imu_plugin_macro
+    namespace="${namespace}"
+    imu_suffix=""
+    parent_link="chassis"
+    imu_topic="imu"
+    mass_imu_sensor="0.015"
+    gyroscope_noise_density="0.0003394"
+    gyroscopoe_random_walk="0.000038785"
+    gyroscope_bias_correlation_time="1000.0"
+    gyroscope_turn_on_bias_sigma="0.0087"
+    accelerometer_noise_density="0.004"
+    accelerometer_random_walk="0.006"
+    accelerometer_bias_correlation_time="300.0"
+    accelerometer_turn_on_bias_sigma="0.1960"
+  >
+    <inertia ixx="0.00001" ixy="0.0" ixz="0.0" iyy="0.00001" iyz="0.0" izz="0.00001" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </xacro:imu_plugin_macro> -->
+
+  <!-- Mount a GNSS receiver. -->
+
+
+
+<!-- Front left steering -->
+<!-- <transmission name="front_left_steering_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="front_left_steering_joint">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fl_steering_motor">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission> -->
+
+<!-- Front right steering -->
+<!-- <transmission name="front_right_steering_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="front_right_steering_joint">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fr_steering_motor">
+    <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission> -->
+
+<!-- Rear left wheel -->
+<!-- <transmission name="rear_left_wheel_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rear_left_wheel_joint">
+    <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rl_wheel_motor">
+    <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission> -->
+
+<!-- Rear right wheel -->
+<!-- <transmission name="rear_right_wheel_trans">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rear_right_wheel_joint">
+    <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rr_wheel_motor">
+    <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission> -->
+
+
+
+<ros2_control name="f1mini_ros2control" type="system">
+  <hardware>
+    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    <!-- <plugin>gz_ros2_control::GazeboSimROS2ControlPlugin</plugin> -->
+  </hardware>
+
+  <!-- Steering joints: position control -->
+  <joint name="front_left_steering_joint">
+    <command_interface name="position">
+      <param name="min">-3.14</param>
+      <param name="max">3.14</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+    <state_interface name="effort"/>
+  </joint>
+
+  <joint name="front_right_steering_joint">
+    <command_interface name="position">
+      <param name="min">-3.14</param>
+      <param name="max">3.14</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+    <state_interface name="effort"/>
+  </joint>
+
+  <!-- Drive wheels: velocity control -->
+  <joint name="rear_left_wheel_joint">
+    <command_interface name="velocity">
+      <param name="min">-1</param>
+      <param name="max">1</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+    <state_interface name="effort"/>
+  </joint>
+
+  <joint name="rear_right_wheel_joint">
+    <command_interface name="velocity">
+      <param name="min">-1</param>
+      <param name="max">1</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+    <state_interface name="effort"/>
+  </joint>
+</ros2_control>
+
+<gazebo>
+  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>$(find f1mini_description)/config/my_controller.yaml</parameters>
+  </plugin>
+</gazebo>
+
+
+</robot>
